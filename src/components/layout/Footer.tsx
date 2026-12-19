@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { Mail, Phone, MapPin, MessageCircle, Globe, Shield } from "lucide-react";
 import logoImg from "../../assets/nexus-logo.png";
 import { SITE_INFO } from "../../data/siteConfig";
+import { get3DHubStandaloneUrl } from "../../utils/hub3d";
 
 interface FooterProps {
   onOpenLeadsAdmin?: () => void;
@@ -172,7 +173,7 @@ export default function Footer({ onOpenLeadsAdmin }: FooterProps) {
           </p>
           <div className="flex items-center gap-4">
             <a
-              href="./3d-hub/"
+              href={get3DHubStandaloneUrl("cyber")}
               target="_blank"
               rel="noreferrer"
               className="hover:text-[#22D3EE] transition-colors"
