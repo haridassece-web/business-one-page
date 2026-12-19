@@ -5,7 +5,6 @@ import { Section, SectionHeader } from "../components/ui/Section";
 import Card from "../components/ui/Card";
 import Button from "../components/ui/Button";
 import { SITE_INFO } from "../data/siteConfig";
-import founderImg from "../assets/founder-haridass-original.jpg";
 
 export default function AboutPage() {
   return (
@@ -22,26 +21,7 @@ export default function AboutPage() {
           subtitle="Headquartered in Chennai, Nexus Creative bridges the gap between modern software engineering and mission-critical enterprise networking."
         />
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          <div className="lg:col-span-5">
-            <Card variant="highlight" padding="sm" className="overflow-hidden">
-              <img
-                src={founderImg}
-                alt="Haridass — Founder of Nexus Creative Chennai"
-                className="w-full aspect-[4/4] object-cover rounded-xl"
-              />
-              <div className="pt-4 px-2 pb-1">
-                <div className="font-display text-lg font-bold text-white">
-                  {SITE_INFO.founder}
-                </div>
-                <div className="text-xs font-mono-code uppercase tracking-wider text-cyan-400">
-                  Founder &amp; Principal Systems Architect
-                </div>
-              </div>
-            </Card>
-          </div>
-
-          <div className="lg:col-span-7 space-y-6">
+        <div className="max-w-4xl mx-auto space-y-6">
             <h3 className="font-display text-2xl sm:text-3xl font-bold text-white">
               {SITE_INFO.tagline}
             </h3>
@@ -94,7 +74,6 @@ export default function AboutPage() {
                 <span>Message on WhatsApp</span>
               </Button>
             </div>
-          </div>
         </div>
       </Section>
 
