@@ -1,11 +1,10 @@
 import React from "react";
 import { useParams, Link, Navigate } from "react-router-dom";
-import { ArrowLeft, ArrowRight, CheckCircle2, MessageCircle } from "lucide-react";
+import { ArrowLeft, ArrowRight, CheckCircle2 } from "lucide-react";
 import { Section } from "../components/ui/Section";
 import Card from "../components/ui/Card";
-import Button from "../components/ui/Button";
+import ServiceQuoteForm from "../components/ServiceQuoteForm";
 import { SIX_SERVICE_PAGES } from "../data/siteConfig";
-import { buildWhatsAppEnquiryUrl } from "../utils/enquiries";
 
 export default function ServiceDetailPage({ defaultSlug }: { defaultSlug?: string } = {}) {
   const { slug } = useParams<{ slug: string }>();
@@ -92,35 +91,9 @@ export default function ServiceDetailPage({ defaultSlug }: { defaultSlug?: strin
             )}
           </div>
 
-          {/* Sidebar CTA & Tech Stack */}
+          {/* Sidebar Service-Specific Quote Form & Tech Stack */}
           <div className="lg:col-span-4 space-y-6">
-            <Card variant="highlight" padding="md" className="space-y-4">
-              <h3 className="font-display text-xl font-bold text-white">
-                Request {service.shortTitle} Quote
-              </h3>
-              <p className="text-xs text-slate-300 leading-relaxed">
-                Get a tailored proposal, timeline, and hardware/software breakdown from our Chennai
-                engineering team.
-              </p>
-              <Link
-                to={`/contact?service=${encodeURIComponent(service.title)}`}
-                className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-blue-600 to-cyan-500 text-white font-bold text-sm"
-              >
-                <span>Request Proposal</span>
-                <ArrowRight className="w-4 h-4" />
-              </Link>
-              <Button
-                href={buildWhatsAppEnquiryUrl(service.title)}
-                target="_blank"
-                rel="noreferrer"
-                variant="whatsapp"
-                size="md"
-                className="w-full"
-              >
-                <MessageCircle className="w-4 h-4" />
-                <span>WhatsApp Specialist</span>
-              </Button>
-            </Card>
+            <ServiceQuoteForm serviceTitle={service.title} division={service.division} />
 
             <Card variant="default" padding="md">
               <h3 className="font-display text-sm font-bold uppercase tracking-wider text-white mb-3">
