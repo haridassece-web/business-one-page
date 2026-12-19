@@ -8,9 +8,10 @@ interface CardProps extends React.HTMLAttributes<HTMLDivElement> {
 }
 
 const VARIANT_MAP = {
-  default: "bg-[#071128]/90 border border-blue-500/20",
-  elevated: "bg-gradient-to-b from-[#0b1938] to-[#060f24] border border-blue-400/25 shadow-xl shadow-blue-950/40",
-  highlight: "bg-gradient-to-br from-[#0d1f47] via-[#081430] to-[#050c1f] border border-cyan-400/40 shadow-2xl shadow-cyan-950/30",
+  default: "bg-[#10243D]/85 border border-[#2563EB]/25",
+  elevated: "bg-[#10243D] border border-[#2563EB]/35 shadow-xl shadow-black/30",
+  highlight:
+    "bg-gradient-to-br from-[#10243D] via-[#0c1d33] to-[#071426] border border-[#22D3EE]/45 shadow-2xl shadow-[#2563EB]/15",
 };
 
 const PADDING_MAP = {
@@ -21,7 +22,7 @@ const PADDING_MAP = {
 };
 
 /**
- * Reusable navy glass card container with consistent border, elevation, and hover states.
+ * Reusable navy glass card container (#10243D surface, #2563EB / #22D3EE accents).
  */
 export default function Card({
   variant = "default",
@@ -32,7 +33,7 @@ export default function Card({
   ...rest
 }: CardProps) {
   const hoverClasses = interactive
-    ? "hover:border-cyan-400/50 hover:-translate-y-1 hover:shadow-xl hover:shadow-blue-900/30 transition-all duration-300"
+    ? "hover:border-[#22D3EE]/60 hover:-translate-y-1 hover:shadow-xl hover:shadow-[#2563EB]/20 transition-all duration-300"
     : "";
 
   return (

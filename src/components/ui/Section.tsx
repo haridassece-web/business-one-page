@@ -8,13 +8,13 @@ interface SectionProps extends React.HTMLAttributes<HTMLElement> {
 }
 
 const SURFACE_CLASSES = {
-  navy: "bg-[#04091a]",
-  deep: "bg-[#020612]",
-  slate: "bg-[#071128]",
+  navy: "bg-[#071426]",
+  deep: "bg-[#050f1d]",
+  slate: "bg-[#10243D]",
 };
 
 /**
- * Standardized page section with uniform container width, vertical rhythm, and navy surface palette.
+ * Standardized page section using Dark Navy (#071426) and Secondary (#10243D) surfaces.
  */
 export function Section({
   id,
@@ -28,7 +28,7 @@ export function Section({
     <section
       id={id}
       className={`relative py-16 md:py-24 overflow-hidden ${SURFACE_CLASSES[surface]} ${
-        divider ? "border-b border-blue-500/15" : ""
+        divider ? "border-b border-[#2563EB]/20" : ""
       } ${className}`}
       {...rest}
     >
@@ -56,8 +56,8 @@ export function SectionHeader({
   return (
     <div className={`max-w-3xl space-y-4 mb-12 md:mb-14 ${alignClass} ${className}`}>
       {eyebrow && (
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-950/80 border border-blue-400/30 text-xs font-mono-code font-bold uppercase tracking-widest text-cyan-300">
-          <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse" />
+        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#10243D] border border-[#22D3EE]/35 text-xs font-mono-code font-bold uppercase tracking-widest text-[#22D3EE]">
+          <span className="w-1.5 h-1.5 rounded-full bg-[#22D3EE] animate-pulse" />
           <span>{eyebrow}</span>
         </div>
       )}
@@ -65,7 +65,7 @@ export function SectionHeader({
         {title}
       </h2>
       {subtitle && (
-        <p className="text-slate-300 text-base sm:text-lg leading-relaxed">{subtitle}</p>
+        <p className="text-[#AAB8CA] text-base sm:text-lg leading-relaxed">{subtitle}</p>
       )}
     </div>
   );

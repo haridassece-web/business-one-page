@@ -7,9 +7,10 @@ import Button from "../components/ui/Button";
 import { SIX_SERVICE_PAGES } from "../data/siteConfig";
 import { buildWhatsAppEnquiryUrl } from "../utils/enquiries";
 
-export default function ServiceDetailPage() {
+export default function ServiceDetailPage({ defaultSlug }: { defaultSlug?: string } = {}) {
   const { slug } = useParams<{ slug: string }>();
-  const service = SIX_SERVICE_PAGES.find((s) => s.slug === slug);
+  const resolvedSlug = defaultSlug || slug;
+  const service = SIX_SERVICE_PAGES.find((s) => s.slug === resolvedSlug);
 
   if (!service) {
     return <Navigate to="/services" replace />;

@@ -2,18 +2,20 @@
 
 @layer base {
   :root {
-    --navy-950: #020612;
-    --navy-900: #04091a;
-    --navy-800: #071128;
-    --navy-700: #0b1938;
-    --bg-dark: #04091a;
-    --bg-card-dark: #071128;
-    --border-cyan-glow: rgba(0, 210, 255, 0.4);
+    --navy-950: #050f1d;
+    --navy-900: #071426;
+    --navy-800: #10243D;
+    --navy-700: #163052;
+    --bg-dark: #071426;
+    --bg-card-dark: #10243D;
+    --border-cyan-glow: rgba(34, 211, 238, 0.4);
     --border-blue-glow: rgba(37, 99, 235, 0.4);
     --border-purple-glow: rgba(147, 51, 234, 0.4);
-    --cyan-accent: #00d2ff;
-    --electric-blue: #2563eb;
-    --royal-blue: #3b82f6;
+    --cyan-accent: #22D3EE;
+    --electric-blue: #2563EB;
+    --royal-blue: #2563EB;
+    --text-primary: #FFFFFF;
+    --text-secondary: #AAB8CA;
     --neon-purple: #8b5cf6;
     --gold-accent: #f59e0b;
     --section-gap: 5rem;
@@ -25,8 +27,8 @@
   }
 
   body {
-    background-color: #04091a;
-    color: #f1f5f9;
+    background-color: #071426;
+    color: #FFFFFF;
     overflow-x: hidden;
   }
 
