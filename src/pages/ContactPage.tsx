@@ -8,12 +8,20 @@ import {
   Send,
   CheckCircle2,
   Clock,
+  Shield,
 } from "lucide-react";
 import { Section, SectionHeader } from "../components/ui/Section";
 import Card from "../components/ui/Card";
 import Button from "../components/ui/Button";
+import EnquiryManagerModal from "../components/EnquiryManagerModal";
 import { SITE_INFO, SIX_SERVICE_PAGES } from "../data/siteConfig";
 import { submitEnquiry, buildWhatsAppEnquiryUrl } from "../utils/enquiries";
+
+const TIMELINE_OPTIONS = [
+  "Urgent (This Week)",
+  "Standard (2–4 Weeks)",
+  "Enterprise / Annual AMC",
+];
 
 export default function ContactPage() {
   const [searchParams] = useSearchParams();
@@ -25,12 +33,14 @@ export default function ContactPage() {
     phone: "",
     category: "Digital Solutions & Web",
     service: preselectedService || SIX_SERVICE_PAGES[0].title,
+    timeline: TIMELINE_OPTIONS[1],
     message: "",
   });
   const [humanChecked, setHumanChecked] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
+  const [leadsOpen, setLeadsOpen] = useState(false);
 
   useEffect(() => {
     if (preselectedService) {
@@ -46,13 +56,24 @@ export default function ContactPage() {
       setErrorMsg("Please fill in your name, email address, and mobile number.");
       return;
     }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email.trim())) {
+      setErrorMsg("Please enter a valid email address.");
+      return;
+    }
     if (!humanChecked) {
-      setErrorMsg("Please confirm you are not a robot before submitting.");
+      setErrorMsg("Please confirm this is a genuine business enquiry.");
       return;
     }
 
     setSubmitting(true);
-    await submitEnquiry(formData);
+    await submitEnquiry({
+      name: formData.name.trim(),
+      email: formData.email.trim(),
+      phone: formData.phone.trim(),
+      category: formData.category,
+      service: formData.service,
+      message: `[Timeline: ${formData.timeline}] ${formData.message.trim()}`,
+    });
     setSubmitting(false);
     setSubmitted(true);
   };
@@ -74,9 +95,19 @@ export default function ContactPage() {
         {/* Left: Contact Info + Map */}
         <div className="lg:col-span-5 space-y-5">
           <Card variant="elevated" padding="md" className="space-y-4">
-            <h2 className="font-display text-xl font-bold text-white">
-              Chennai Headquarters
-            </h2>
+            <div className="flex items-center justify-between gap-2">
+              <h2 className="font-display text-xl font-bold text-white">
+                Chennai Headquarters
+              </h2>
+              <button
+                type="button"
+                onClick={() => setLeadsOpen(true)}
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-blue-500/15 hover:bg-blue-500/25 border border-blue-400/30 text-[11px] font-semibold text-cyan-300 cursor-pointer"
+              >
+                <Shield className="w-3.5 h-3.5" />
+                <span>Manage Leads</span>
+              </button>
+            </div>
             <div className="space-y-3.5 text-sm text-slate-300">
               <div className="flex items-start gap-3">
                 <MapPin className="w-5 h-5 text-cyan-400 shrink-0 mt-0.5" />
@@ -139,8 +170,8 @@ export default function ContactPage() {
                 </h3>
                 <p className="text-sm text-slate-300 max-w-md mx-auto">
                   Thank you, <strong>{formData.name}</strong>. Your enquiry for{" "}
-                  <strong>{formData.service}</strong> has been logged and dispatched to{" "}
-                  {SITE_INFO.email}.
+                  <strong>{formData.service}</strong> ({formData.timeline}) has been logged and
+                  dispatched to {SITE_INFO.email}.
                 </p>
                 <div className="flex flex-wrap justify-center gap-3 pt-2">
                   <Button
@@ -256,10 +287,32 @@ export default function ContactPage() {
                         {s.title}
                       </option>
                     ))}
-                    <option value="Nexus GST Billing & Invoice Hub">Nexus GST Billing &amp; Invoice Hub</option>
+                    <option value="Custom POS & GST Billing Deployment">Custom POS &amp; GST Billing Deployment</option>
                     <option value="On-Site Network Survey">On-Site Network Survey</option>
                     <option value="IT AMC Support">24/7 IT AMC Support</option>
                   </select>
+                </div>
+
+                <div>
+                  <span className="block text-xs font-semibold text-slate-300 mb-1.5">
+                    Expected Timeline
+                  </span>
+                  <div className="flex flex-wrap gap-2">
+                    {TIMELINE_OPTIONS.map((tl) => (
+                      <button
+                        key={tl}
+                        type="button"
+                        onClick={() => setFormData({ ...formData, timeline: tl })}
+                        className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+                          formData.timeline === tl
+                            ? "bg-blue-600 text-white border border-cyan-400/50"
+                            : "bg-[#04091a] text-slate-300 border border-blue-500/25 hover:border-blue-400/50"
+                        }`}
+                      >
+                        {tl}
+                      </button>
+                    ))}
+                  </div>
                 </div>
 
                 <div>
@@ -271,7 +324,7 @@ export default function ContactPage() {
                     rows={4}
                     value={formData.message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                    placeholder="Tell us about your website goals, office size, camera count, or timeline..."
+                    placeholder="Tell us about your website goals, POS store count, office size, camera count, or timeline..."
                     className="w-full px-3.5 py-2.5 rounded-xl bg-[#04091a] border border-blue-500/30 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400"
                   />
                 </div>
@@ -299,6 +352,8 @@ export default function ContactPage() {
           </Card>
         </div>
       </div>
+
+      <EnquiryManagerModal open={leadsOpen} onClose={() => setLeadsOpen(false)} />
     </Section>
   );
 }
