@@ -5,8 +5,27 @@ import { Section, SectionHeader } from "../components/ui/Section";
 import Card from "../components/ui/Card";
 import { PORTFOLIO_PROJECTS, PortfolioItem } from "../data/portfolioData";
 
+const FILTER_TABS = [
+  { id: "all", label: "All Projects" },
+  { id: "saas", label: "Web Apps & SaaS" },
+  { id: "portal", label: "Portals & Platforms" },
+  { id: "modern", label: "Modern Web" },
+];
+
+function matchesFilter(item: PortfolioItem, filterId: string): boolean {
+  if (filterId === "all") return true;
+  const cat = item.category.toLowerCase();
+  if (filterId === "saas") return cat.includes("saas") || cat.includes("dashboard") || cat.includes("application");
+  if (filterId === "portal") return cat.includes("portal") || cat.includes("platform") || cat.includes("logistics") || cat.includes("matrimony");
+  if (filterId === "modern") return cat.includes("modern") || cat.includes("astro") || cat.includes("web");
+  return true;
+}
+
 export default function PortfolioPage() {
+  const [activeFilter, setActiveFilter] = useState("all");
   const [selected, setSelected] = useState<PortfolioItem | null>(null);
+
+  const visibleProjects = PORTFOLIO_PROJECTS.filter((p) => matchesFilter(p, activeFilter));
 
   return (
     <Section surface="navy" divider={false}>
@@ -17,11 +36,29 @@ export default function PortfolioPage() {
             Live <span className="text-cyan-400">Client Portfolio</span>
           </>
         }
-        subtitle="Explore deployed web applications, dashboards, and business portals built by Nexus Creative."
+        subtitle="Explore deployed web applications, dashboards, and business portals engineered by Nexus Creative."
       />
 
+      {/* Category Filter Tabs */}
+      <div className="flex flex-wrap justify-center gap-2.5 mb-10">
+        {FILTER_TABS.map((tab) => (
+          <button
+            key={tab.id}
+            type="button"
+            onClick={() => setActiveFilter(tab.id)}
+            className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+              activeFilter === tab.id
+                ? "bg-gradient-to-r from-blue-600 to-cyan-500 text-white shadow-md shadow-blue-600/25"
+                : "bg-[#071128] border border-blue-500/25 text-slate-300 hover:text-white"
+            }`}
+          >
+            {tab.label}
+          </button>
+        ))}
+      </div>
+
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {PORTFOLIO_PROJECTS.map((item) => (
+        {visibleProjects.map((item) => (
           <Card
             key={item.id}
             variant="elevated"
@@ -34,7 +71,7 @@ export default function PortfolioPage() {
                 src={item.image}
                 alt={item.name}
                 loading="lazy"
-                className="w-full h-full object-cover"
+                className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
               />
             </div>
             <div className="p-6 flex-1 flex flex-col justify-between space-y-4">
@@ -44,9 +81,22 @@ export default function PortfolioPage() {
                 </div>
                 <h3 className="font-display text-xl font-bold text-white mb-1">{item.name}</h3>
                 <p className="text-xs text-blue-300 mb-2">{item.company}</p>
-                <p className="text-sm text-slate-300 leading-relaxed line-clamp-3">
+                <p className="text-sm text-slate-300 leading-relaxed line-clamp-3 mb-3">
                   {item.description}
                 </p>
+                <div className="flex flex-wrap gap-1.5">
+                  {item.technology
+                    .split(",")
+                    .slice(0, 3)
+                    .map((tech) => (
+                      <span
+                        key={tech.trim()}
+                        className="px-2 py-0.5 rounded bg-blue-500/10 border border-blue-400/20 text-[10px] font-mono-code text-cyan-200"
+                      >
+                        {tech.trim()}
+                      </span>
+                    ))}
+                </div>
               </div>
 
               <div className="space-y-3 pt-3 border-t border-blue-500/15">
