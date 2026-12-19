@@ -19,7 +19,7 @@ export default function Footer({ onOpenLeadsAdmin }: FooterProps) {
               <img
                 src={logoImg}
                 alt="Nexus Creative Logo"
-                className="w-10 h-10 rounded-xl object-cover border border-[#22D3EE]/50"
+                className="w-10 h-10 rounded-xl object-contain bg-white p-1 border border-[#22D3EE]/50"
               />
               <div>
                 <div className="font-display text-lg font-extrabold text-white">

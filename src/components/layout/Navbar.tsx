@@ -53,7 +53,7 @@ export default function Navbar() {
             <img
               src={logoImg}
               alt="Nexus Creative Logo"
-              className="w-10 h-10 rounded-xl object-cover border border-[#22D3EE]/50 shadow-md shadow-[#2563EB]/25 group-hover:scale-105 transition-transform"
+              className="w-10 h-10 rounded-xl object-contain bg-white p-1 border border-[#22D3EE]/50 shadow-md shadow-[#2563EB]/25 group-hover:scale-105 transition-transform"
             />
             <div className="leading-tight">
               <span className="block font-display text-base sm:text-lg font-extrabold tracking-tight text-white">
