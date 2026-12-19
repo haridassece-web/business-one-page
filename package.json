@@ -6,14 +6,16 @@
   "scripts": {
     "dev": "vite",
     "build:3d": "node scripts/sync-3d.js",
-    "build": "node scripts/sync-3d.js && vite build",
+    "build": "node scripts/sync-3d.js && vite build && node -e \"require('fs').copyFileSync('dist/index.html','dist/404.html')\"",
     "preview": "vite preview",
     "format": "oxfmt"
   },
   "dependencies": {
     "jspdf": "^4.2.1",
+    "lucide-react": "^1.94.0",
     "react": "^19.0.0",
-    "react-dom": "^19.0.0"
+    "react-dom": "^19.0.0",
+    "react-router-dom": "^7.18.8"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.0.0",
