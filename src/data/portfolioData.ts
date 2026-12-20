@@ -4,6 +4,7 @@ import gangaiImg from "../assets/portfolio/gangaiamman.png";
 import cargoImg from "../assets/portfolio/cargo-agenda.png";
 import jothiMatrimonyImg from "../assets/portfolio/jothi-matrimony.png";
 import pgAstroImg from "../assets/portfolio/pg-astrologer.png";
+import crmWorkspaceImg from "../assets/desktop-workspace-ui.jpg";
 
 export interface PortfolioItem {
   id: string;
@@ -96,6 +97,19 @@ export const PORTFOLIO_PROJECTS: PortfolioItem[] = [
     description:
       "Advanced Nadi astrology calculation software and web platform featuring automated South Indian birth chart generation, planetary combination analysis, real-time Gochara transits, Subhathuvam scoring, and downloadable astrological reports.",
     metrics: "1,000+ Horoscopes Generated • Real-Time Planetary Ephemeris",
+  },
+  {
+    id: "nexus-creative-crm",
+    name: "Nexus Creative CRM",
+    category: "Web Application / SaaS CRM",
+    title: "Customer Relationship, Lead Pipeline & Operations CRM",
+    company: "Nexus Creative",
+    technology: "React, TypeScript, Tailwind CSS, Vite, Vercel",
+    image: crmWorkspaceImg,
+    liveUrl: "https://nexus-creative-crm.vercel.app/",
+    description:
+      "Dedicated SaaS CRM platform for managing customer enquiries, follow-up pipelines, deal stages, and team operations in real time.",
+    metrics: "Live Production SaaS • Deployed on Vercel",
   },
 ];
 
