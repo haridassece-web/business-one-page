@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route, Navigate, useLocation } from "react-route
 import Layout from "./components/layout/Layout";
 import HomePage from "./pages/HomePage";
 import { SIX_SERVICE_PAGES } from "./data/siteConfig";
+import { SEO_LANDING_PAGES } from "./data/seoPagesData";
 
 const AboutPage = lazy(() => import("./pages/AboutPage"));
 const ServicesIndexPage = lazy(() => import("./pages/ServicesIndexPage"));
@@ -12,6 +13,7 @@ const IndustriesPage = lazy(() => import("./pages/IndustriesPage"));
 const PortfolioPage = lazy(() => import("./pages/PortfolioPage"));
 const PricingPage = lazy(() => import("./pages/PricingPage"));
 const ContactPage = lazy(() => import("./pages/ContactPage"));
+const SeoLandingPage = lazy(() => import("./pages/SeoLandingPage"));
 
 const ROUTE_META: Record<string, { title: string; description: string }> = {
   "/": {
@@ -80,9 +82,10 @@ function RouteMetaUpdater() {
   const { pathname } = useLocation();
 
   useEffect(() => {
-    let meta = ROUTE_META[pathname];
-    if (!meta && pathname.startsWith("/services/")) {
-      const slug = pathname.replace("/services/", "");
+    const normalized = pathname === "/" ? "/" : pathname.replace(/\/+$/, "");
+    let meta = ROUTE_META[normalized];
+    if (!meta && normalized.startsWith("/services/")) {
+      const slug = normalized.replace("/services/", "");
       const svc = SIX_SERVICE_PAGES.find((s) => s.slug === slug);
       if (svc) {
         meta = {
@@ -91,10 +94,24 @@ function RouteMetaUpdater() {
         };
       }
     }
+    if (!meta) {
+      const seoPage = SEO_LANDING_PAGES.find((p) => `/${p.slug}` === normalized);
+      if (seoPage) {
+        meta = {
+          title: seoPage.metaTitle,
+          description: seoPage.metaDescription,
+        };
+      }
+    }
     if (meta) {
       document.title = meta.title;
       const descEl = document.querySelector('meta[name="description"]');
       if (descEl) descEl.setAttribute("content", meta.description);
+    }
+    const canonicalEl = document.querySelector('link[rel="canonical"]');
+    if (canonicalEl) {
+      const canonicalPath = normalized === "/" ? "/" : `${normalized}/`;
+      canonicalEl.setAttribute("href", `https://www.nexuscreative.site${canonicalPath}`);
     }
   }, [pathname]);
 
@@ -148,6 +165,13 @@ export default function App() {
             <Route path="/portfolio" element={<PortfolioPage />} />
             <Route path="/pricing" element={<PricingPage />} />
             <Route path="/contact" element={<ContactPage />} />
+            {SEO_LANDING_PAGES.map((seo) => (
+              <Route
+                key={seo.slug}
+                path={`/${seo.slug}`}
+                element={<SeoLandingPage slug={seo.slug} />}
+              />
+            ))}
             <Route path="*" element={<Navigate to="/" replace />} />
           </Route>
         </Routes>

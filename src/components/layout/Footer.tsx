@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { Mail, Phone, MapPin, MessageCircle, Globe, Shield } from "lucide-react";
 import logoImg from "../../assets/nexus-logo.png";
 import { SITE_INFO } from "../../data/siteConfig";
+import { SEO_LANDING_PAGES } from "../../data/seoPagesData";
 import { get3DHubStandaloneUrl } from "../../utils/hub3d";
 
 interface FooterProps {
@@ -167,7 +168,21 @@ export default function Footer({ onOpenLeadsAdmin }: FooterProps) {
           </div>
         </div>
 
-        <div className="mt-12 pt-6 border-t border-[#2563EB]/20 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#AAB8CA]">
+        {/* Dedicated SEO Solution Pages */}
+        <div className="mt-10 pt-6 border-t border-[#2563EB]/20 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs">
+          <span className="font-semibold text-white">Chennai &amp; India Solutions:</span>
+          {SEO_LANDING_PAGES.map((seo) => (
+            <Link
+              key={seo.slug}
+              to={`/${seo.slug}`}
+              className="text-[#AAB8CA] hover:text-[#22D3EE] transition-colors"
+            >
+              {seo.targetKeyword}
+            </Link>
+          ))}
+        </div>
+
+        <div className="mt-6 pt-6 border-t border-[#2563EB]/20 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#AAB8CA]">
           <p>
             © {new Date().getFullYear()} {SITE_INFO.brandName}. All rights reserved.
           </p>
