@@ -111,5 +111,18 @@ export const PORTFOLIO_PROJECTS: PortfolioItem[] = [
       "Dedicated SaaS CRM platform for managing customer enquiries, follow-up pipelines, deal stages, and team operations in real time.",
     metrics: "Live Production SaaS • Deployed on Vercel",
   },
+  {
+    id: "kp-astro-pro",
+    name: "KP Astro Pro",
+    category: "Vedic & KP Astrology Software / SaaS",
+    title: "Krishnamurti Paddhati (KP) Stellar Astrology & Horary Software",
+    company: "KP Astro Pro",
+    technology: "React, TypeScript, Ephemeris Engine, Placidus Houses, Vercel",
+    image: astroImg,
+    liveUrl: "https://kp-astro-pro.vercel.app/",
+    description:
+      "Bilingual Tamil & English KP (Krishnamurti Paddhati) stellar astrology software featuring 1-249 Horary (Prasannam), Placidus cuspal charts, 4-step significators, ruling planets, and Dasha-Bhukti calculations.",
+    metrics: "1-249 KP Horary • Placidus & 4-Step Significators",
+  },
 ];
 
