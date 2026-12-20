@@ -1,11 +1,30 @@
 import React from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { ArrowRight, CheckCircle2 } from "lucide-react";
+import {
+  ArrowRight,
+  CheckCircle2,
+  Code2,
+  TrendingUp,
+  Network,
+  ShieldAlert,
+  Cctv,
+  Cable,
+  Cpu,
+} from "lucide-react";
 import { Section, SectionHeader } from "../components/ui/Section";
 import Card from "../components/ui/Card";
 import { SIX_SERVICE_PAGES } from "../data/siteConfig";
 import { SERVICES_CATEGORIES } from "../data/servicesData";
 import NetworkInfrastructureSection from "../components/NetworkInfrastructureSection";
+
+const SERVICE_ICONS: Record<string, React.ComponentType<{ className?: string }>> = {
+  "web-development": Code2,
+  "digital-marketing": TrendingUp,
+  "network-routing-switching": Network,
+  "cybersecurity-firewalls": ShieldAlert,
+  "cctv-surveillance": Cctv,
+  "structured-cabling-amc": Cable,
+};
 
 export default function ServicesIndexPage() {
   const navigate = useNavigate();
@@ -24,16 +43,18 @@ export default function ServicesIndexPage() {
         />
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {SIX_SERVICE_PAGES.map((svc) => (
-            <Card key={svc.slug} variant="elevated" padding="md" interactive className="flex flex-col justify-between">
-              <div>
-                <div className="flex items-center justify-between gap-2 mb-3">
-                  <span className="text-[11px] font-mono-code uppercase px-2.5 py-1 rounded-md bg-blue-500/15 text-cyan-300 border border-blue-400/25">
-                    {svc.division}
-                  </span>
-                  <span className="text-xs font-bold text-emerald-300">{svc.heroMetric}</span>
-                </div>
-                <h3 className="font-display text-xl font-bold text-white mb-2">{svc.title}</h3>
+          {SIX_SERVICE_PAGES.map((svc) => {
+            const Icon = SERVICE_ICONS[svc.slug] || Cpu;
+            return (
+              <Card key={svc.slug} variant="elevated" padding="md" interactive className="flex flex-col justify-between">
+                <div>
+                  <div className="flex items-center justify-between gap-2 mb-4">
+                    <div className="w-11 h-11 rounded-xl bg-[#2563EB]/20 border border-[#22D3EE]/35 flex items-center justify-center text-[#22D3EE]">
+                      <Icon className="w-5 h-5" />
+                    </div>
+                    <span className="text-xs font-bold text-emerald-300">{svc.heroMetric}</span>
+                  </div>
+                  <h3 className="font-display text-xl font-bold text-white mb-2">{svc.title}</h3>
                 <p className="text-sm text-slate-300 leading-relaxed mb-4">{svc.description}</p>
                 <ul className="space-y-1.5 mb-5">
                   {svc.deliverables.slice(0, 3).map((d) => (
@@ -46,12 +67,13 @@ export default function ServicesIndexPage() {
               </div>
               <Link
                 to={`/services/${svc.slug}`}
-                className="inline-flex items-center gap-1.5 text-sm font-semibold text-cyan-400 hover:text-cyan-300 pt-3 border-t border-blue-500/15"
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#22D3EE] hover:text-white pt-3 border-t border-[#2563EB]/20"
               >
                 Open Service Details <ArrowRight className="w-4 h-4" />
               </Link>
             </Card>
-          ))}
+            );
+          })}
         </div>
       </Section>
 
