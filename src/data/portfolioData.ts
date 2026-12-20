@@ -34,6 +34,19 @@ export const PORTFOLIO_PROJECTS: PortfolioItem[] = [
     metrics: "5,000+ Assets Managed • 99.9% Uptime",
   },
   {
+    id: "chennai-jothi-matrimony",
+    name: "Chennai Jothi Matrimony",
+    category: "Matrimonial Web Portal / Platform",
+    title: "Authentic Tamil Horoscope & 10 Porutham Matchmaking Platform",
+    company: "Chennai Jothi Matrimony",
+    technology: "Next.js, React, Tailwind CSS, Vercel",
+    image: jothiMatrimonyImg,
+    liveUrl: "https://www.chennaijothimatrimony.com/",
+    description:
+      "Tamil Matrimony platform with 10 Porutham horoscope matching, verified alliance profiles across Tamil Nadu, and streamlined registration workflows.",
+    metrics: "10 Porutham Matching • Verified Tamil Nadu Profiles",
+  },
+  {
     id: "astro-web",
     name: "Astro Web",
     category: "Modern Web Development",
@@ -97,19 +110,6 @@ export const PORTFOLIO_PROJECTS: PortfolioItem[] = [
     description:
       "Dedicated SaaS CRM platform for managing customer enquiries, follow-up pipelines, deal stages, and team operations in real time.",
     metrics: "Live Production SaaS • Deployed on Vercel",
-  },
-  {
-    id: "chennai-jothi-matrimony",
-    name: "Chennai Jothi Matrimony",
-    category: "Matrimonial Web Portal / Platform",
-    title: "Authentic Tamil Horoscope & 10 Porutham Matchmaking Platform",
-    company: "Chennai Jothi Matrimony",
-    technology: "Next.js, React, Tailwind CSS, Vercel",
-    image: jothiMatrimonyImg,
-    liveUrl: "https://www.chennaijothimatrimony.com/",
-    description:
-      "Tamil Matrimony platform with 10 Porutham horoscope matching, verified alliance profiles across Tamil Nadu, and streamlined registration workflows.",
-    metrics: "10 Porutham Matching • Verified Tamil Nadu Profiles",
   },
 ];
 
