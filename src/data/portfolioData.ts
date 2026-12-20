@@ -1,6 +1,5 @@
 import icatImg from "../assets/portfolio/icat-dashboard.png";
 import astroImg from "../assets/portfolio/astro-web.png";
-import gangaiImg from "../assets/portfolio/gangaiamman.png";
 import cargoImg from "../assets/portfolio/cargo-agenda.png";
 import jothiMatrimonyImg from "../assets/portfolio/jothi-matrimony.png";
 import pgAstroImg from "../assets/portfolio/pg-astrologer.png";
@@ -58,19 +57,6 @@ export const PORTFOLIO_PROJECTS: PortfolioItem[] = [
     description:
       "Ultra-fast zero-JS baseline web showcase engineered with Astro and modern component architecture, delivering 100/100 Lighthouse performance scores, dark aesthetics, and fluid micro-interactions.",
     metrics: "100/100 Lighthouse Speed • <0.4s LCP",
-  },
-  {
-    id: "gangaiamman",
-    name: "Gangai Amman",
-    category: "Cultural & Heritage Web Portal",
-    title: "Arulmigu Gangai Amman Temple Heritage & Darshan Portal",
-    company: "Gangai Amman Thirukovil Trust",
-    technology: "React, Tailwind CSS, Netlify, Devotional Audio Engine",
-    image: gangaiImg,
-    liveUrl: "https://gangaiamman.netlify.app/",
-    description:
-      "Sacred cultural heritage and devotee portal featuring integrated devotional audio stream, festival announcements, daily pooja timings, history archives, and 100% mobile-first devotion interface.",
-    metrics: "50,000+ Devotee Visits • Zero Latency Audio",
   },
   {
     id: "cargo-agenda",
