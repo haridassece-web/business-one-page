@@ -286,10 +286,10 @@ export default function HomePage() {
                 <ArrowRight className="w-4 h-4" />
               </Link>
               <Link
-                to="/pricing"
+                to="/contact?service=Custom+POS+%26+GST+Billing+Deployment"
                 className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#071426] hover:bg-[#173254] border border-[#22D3EE]/40 text-[#22D3EE] font-semibold text-sm transition-colors"
               >
-                <span>View Pricing</span>
+                <span>Request POS Demo</span>
               </Link>
             </div>
           </div>

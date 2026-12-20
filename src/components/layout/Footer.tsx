@@ -85,11 +85,6 @@ export default function Footer({ onOpenLeadsAdmin }: FooterProps) {
                 </Link>
               </li>
               <li>
-                <Link to="/pricing" className="hover:text-[#22D3EE] transition-colors">
-                  Pricing &amp; Packages
-                </Link>
-              </li>
-              <li>
                 <Link to="/contact" className="hover:text-[#22D3EE] transition-colors">
                   Contact
                 </Link>

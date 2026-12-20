@@ -149,9 +149,6 @@ export default function Navbar() {
             <NavLink to="/portfolio" className={navLinkClass}>
               Portfolio
             </NavLink>
-            <NavLink to="/pricing" className={navLinkClass}>
-              Pricing
-            </NavLink>
             <NavLink to="/contact" className={navLinkClass}>
               Contact
             </NavLink>
@@ -244,9 +241,6 @@ export default function Navbar() {
             </NavLink>
             <NavLink to="/portfolio" className={({ isActive }) => `block px-3.5 py-2.5 rounded-xl text-sm font-semibold ${isActive ? "bg-[#2563EB]/25 text-[#22D3EE]" : "text-white hover:bg-[#10243D]"}`}>
               Portfolio
-            </NavLink>
-            <NavLink to="/pricing" className={({ isActive }) => `block px-3.5 py-2.5 rounded-xl text-sm font-semibold ${isActive ? "bg-[#2563EB]/25 text-[#22D3EE]" : "text-white hover:bg-[#10243D]"}`}>
-              Pricing
             </NavLink>
             <NavLink to="/contact" className={({ isActive }) => `block px-3.5 py-2.5 rounded-xl text-sm font-semibold ${isActive ? "bg-[#2563EB]/25 text-[#22D3EE]" : "text-white hover:bg-[#10243D]"}`}>
               Contact

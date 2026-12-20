@@ -11,7 +11,6 @@ const ServiceDetailPage = lazy(() => import("./pages/ServiceDetailPage"));
 const ProductsPage = lazy(() => import("./pages/ProductsPage"));
 const IndustriesPage = lazy(() => import("./pages/IndustriesPage"));
 const PortfolioPage = lazy(() => import("./pages/PortfolioPage"));
-const PricingPage = lazy(() => import("./pages/PricingPage"));
 const ContactPage = lazy(() => import("./pages/ContactPage"));
 const SeoLandingPage = lazy(() => import("./pages/SeoLandingPage"));
 
@@ -65,11 +64,6 @@ const ROUTE_META: Record<string, { title: string; description: string }> = {
     title: "Portfolio & Case Studies | Nexus Creative Chennai",
     description:
       "View live client websites, SaaS dashboards, logistics portals, and web platforms engineered by Nexus Creative.",
-  },
-  "/pricing": {
-    title: "Pricing & Packages | Web, POS & IT Infrastructure — Nexus Creative",
-    description:
-      "Transparent packages and custom quotations for websites, POS & GST billing software, digital marketing, and office IT infrastructure.",
   },
   "/contact": {
     title: "Contact Us & Free IT Survey | Nexus Creative Chennai",
@@ -163,7 +157,6 @@ export default function App() {
             <Route path="/products" element={<ProductsPage />} />
             <Route path="/industries" element={<IndustriesPage />} />
             <Route path="/portfolio" element={<PortfolioPage />} />
-            <Route path="/pricing" element={<PricingPage />} />
             <Route path="/contact" element={<ContactPage />} />
             {SEO_LANDING_PAGES.map((seo) => (
               <Route
